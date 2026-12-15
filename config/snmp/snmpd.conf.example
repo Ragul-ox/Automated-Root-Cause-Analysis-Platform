@@ -1,0 +1,9 @@
+# /etc/snmp/snmpd.conf  (on every MONITORED host; replace 10.0.0.100 with your RCA server IP)
+agentAddress udp:161
+rocommunity public
+trap2sink 10.0.0.100 public
+# optional: auto-send linkUp/linkDown traps
+createUser internalUser SHA "ChangeMe12345"
+iquerySecName internalUser
+rouser internalUser
+linkUpDownNotifications yes
